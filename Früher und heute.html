@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Früher und heute</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Station 1: Die Modernisierung in Rumänien, sortieren und Fragen beantworten.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  /* Layout: one column of cards, big tap targets, one card per activity */
+  --bg:#f7f6f2; --fg:#1c2230; --muted:#5a6375; --card:#ffffff; --line:#dde1ea;
+  --accent:#2e5597; --accent-fg:#ffffff; --ok:#1d7a4b; --ok-bg:#e4f4ea; --bad:#b03a3a; --bad-bg:#f9e5e5;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141821; --fg:#eef1f7; --muted:#a3acbd; --card:#1c2230; --line:#2e3646;
+    --accent:#8fb0ff; --accent-fg:#101522; --ok:#6fd49c; --ok-bg:#1d3327; --bad:#ff8c8c; --bad-bg:#3a2224;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141821; --fg:#eef1f7; --muted:#a3acbd; --card:#1c2230; --line:#2e3646;
+  --accent:#8fb0ff; --accent-fg:#101522; --ok:#6fd49c; --ok-bg:#1d3327; --bad:#ff8c8c; --bad-bg:#3a2224;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--font-head);font-size:1.6rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.12rem;margin:0 0 6px;text-wrap:balance}
+.station{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.explain{border-left:4px solid var(--accent)}
+.hint{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+p{margin:0 0 10px}
+.items{display:flex;flex-direction:column;gap:10px}
+.row{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.row.ok{background:var(--ok-bg);border-color:var(--ok)}
+.row.bad{background:var(--bad-bg);border-color:var(--bad)}
+.row .t{min-width:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);margin-top:12px;width:100%}
+.mv{min-width:44px}
+label.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;min-width:0}
+label.opt span{overflow-wrap:anywhere}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.q:first-child{border-top:0;padding-top:0;margin-top:0}
+.q .qt{font-weight:600;margin-bottom:4px}
+.fix{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+.result{font-weight:700;margin:12px 0 0;min-height:1.5em}
+.result.ok{color:var(--ok)} .result.bad{color:var(--bad)}
+.model{background:var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.95rem}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+</style>
+<main>
+  <header>
+    <p class="station">Station 1 · Albert</p>
+    <h1>Früher und heute</h1>
+  </header>
+  <section class="card explain">
+    <h2>Erklärung</h2>
+    <p>Früher lebten viele Menschen auf dem Land. Heute leben die meisten Menschen in der Stadt.</p>
+    <p>Diese Veränderung nennt man <strong>Modernisierung</strong>.</p>
+  </section>
+  <div id="ex" style="display:flex;flex-direction:column;gap:16px"></div>
+  <p class="note">Geht weiter zur nächsten Station, wenn ihr fertig seid.</p>
+</main>
+<script>window.EX = [{"type":"sort","title":"Aufgabe 1: Die Karten sortieren","instr":"Bringt die sechs Karten in die richtige Reihenfolge, von der Vergangenheit bis heute. Die Jahreszahlen stehen nicht auf den Karten. Benutzt die Hinweise im Text.","items":["Die Menschen leben auf dem Dorf. Jeder kennt jeden.","In den Städten gibt es Fabriken. Viele Menschen ziehen in die Stadt.","In Rumänien entstehen viele neue Wohnblöcke in den Städten.","Die Diktatur endet. Rumänien wird eine Demokratie.","Rumänien wird Mitglied der EU. Viele Rumänen arbeiten danach in Italien.","Man telefoniert mit dem Handy mit Freunden auf der ganzen Welt."]},{"type":"mc","title":"Aufgabe 2: Was bedeutet Modernisierung?","instr":"Wählt eine Antwort.","qs":[{"q":"Was ist Modernisierung?","o":["Der Weg vom Dorf zur Stadt und von der Landwirtschaft zur Industrie","Ein neues Gesetz im Parlament","Eine Reise ins Ausland"],"a":0}]}];</script>
+<script>
+(function(){
+  var EX = window.EX;
+  var root = document.getElementById('ex');
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  EX.forEach(function(ex, idx){
+    var s = el('section','card'); root.appendChild(s);
+    s.appendChild(el('h2',null, ex.title));
+    if(ex.instr) s.appendChild(el('p','hint', ex.instr));
+    var box = el('div','items'); s.appendChild(box);
+    var res = el('p','result');
+    if(ex.type==='sort'){
+      var n = ex.items.length;
+      var cur = ex.items.map(function(_,k){ return (k*5+2)%n; });
+      var render = function(){
+        box.innerHTML='';
+        cur.forEach(function(item, k){
+          var row = el('div','row'); row.dataset.k = k;
+          row.appendChild(el('div','t', ex.items[item]));
+          var b = el('div','btns');
+          var up = el('button','mv','▲'); up.setAttribute('aria-label','nach oben'); up.disabled = k===0;
+          var dn = el('button','mv','▼'); dn.setAttribute('aria-label','nach unten'); dn.disabled = k===n-1;
+          up.onclick = function(){ var t=cur[k]; cur[k]=cur[k-1]; cur[k-1]=t; render(); };
+          dn.onclick = function(){ var t=cur[k]; cur[k]=cur[k+1]; cur[k+1]=t; render(); };
+          b.appendChild(up); b.appendChild(dn); row.appendChild(b); box.appendChild(row);
+        });
+      };
+      render();
+      s.appendChild(makeCheck(function(){
+        var ok=0; var rows=box.querySelectorAll('.row');
+        cur.forEach(function(item,k){ var good = item===k; if(good) ok++; rows[k].classList.add(good?'ok':'bad'); });
+        return ok + ' von ' + n + ' Karten sind richtig.';
+      }, ok_reset(box)));
+    }
+    else if(ex.type==='match'){
+      var sel = ex.items.map(function(){ return null; });
+      ex.items.forEach(function(it, i){
+        var row = el('div','row'); row.appendChild(el('div','t', it.t));
+        var b = el('div','btns');
+        ex.labels.forEach(function(lab, li){
+          var bt = el('button',null, lab);
+          bt.onclick = function(){ sel[i]=li; [].forEach.call(b.children, function(c,ci){ c.classList.toggle('on', ci===li); }); };
+          b.appendChild(bt);
+        });
+        row.appendChild(b); row.dataset.i=i; box.appendChild(row);
+      });
+      s.appendChild(makeCheck(function(){
+        var ok=0; var rows=box.querySelectorAll('.row');
+        ex.items.forEach(function(it,i){ var good = sel[i]===it.a; if(good) ok++; rows[i].classList.add(good?'ok':'bad');
+          if(!good){ var f=el('p','fix','Richtig: '+ex.labels[it.a]); rows[i].appendChild(f); } });
+        return ok + ' von ' + ex.items.length + ' sind richtig.';
+      }, ok_reset(box)));
+    }
+    else if(ex.type==='mc'){
+      var picks = ex.qs.map(function(){ return null; });
+      ex.qs.forEach(function(q, qi){
+        var wrap = el('div','q'); wrap.appendChild(el('div','qt', q.q));
+        q.o.forEach(function(opt, oi){
+          var lab = el('label','opt'); var rb = document.createElement('input');
+          rb.type='radio'; rb.name='q'+idx+'_'+qi; rb.onchange=function(){ picks[qi]=oi; };
+          lab.appendChild(rb); lab.appendChild(el('span',null,opt)); wrap.appendChild(lab);
+        });
+        box.appendChild(wrap);
+      });
+      s.appendChild(makeCheck(function(){
+        var ok=0; var wraps=box.querySelectorAll('.q');
+        ex.qs.forEach(function(q,qi){ var good = picks[qi]===q.a; if(good) ok++;
+          wraps[qi].appendChild(el('p', good?'fix':'fix', good?'Richtig.':'Richtig ist: '+q.o[q.a]));
+          wraps[qi].style.color = good ? 'var(--ok)' : 'var(--bad)';
+        });
+        return ok + ' von ' + ex.qs.length + ' richtig.';
+      }, ok_reset(box)));
+    }
+    else if(ex.type==='open'){
+      ex.qs.forEach(function(q){
+        var row = el('div','row'); row.appendChild(el('div','t', q.t));
+        var bt = el('button',null,'Musterantwort zeigen');
+        var m = el('div','model'); m.hidden = true; m.textContent = q.m;
+        bt.onclick = function(){ m.hidden = !m.hidden; bt.textContent = m.hidden ? 'Musterantwort zeigen' : 'Musterantwort ausblenden'; };
+        row.appendChild(bt); row.appendChild(m); box.appendChild(row);
+      });
+    }
+    s.appendChild(res);
+    function makeCheck(fn, reset){
+      var b = el('button','primary','Prüfen');
+      var r = res;
+      b.onclick = function(){ var msg = fn(); r.textContent = msg; r.className='result'; };
+      var wrapBtn = el('div'); wrapBtn.appendChild(b);
+      var holder = el('div'); holder.appendChild(b);
+      return holder;
+    }
+    function ok_reset(box){ return function(){ }; }
+  });
+})();
+</script>
+
+</body></html>
